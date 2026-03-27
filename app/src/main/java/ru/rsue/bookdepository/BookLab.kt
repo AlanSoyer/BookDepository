@@ -1,5 +1,7 @@
 package ru.rsue.bookdepository
 
+import java.util.UUID
+
 class BookLab {
     val books: MutableList<Book> = mutableListOf()
 
@@ -9,6 +11,10 @@ class BookLab {
             book.title = "Книга #$i"
             books.add(book)
         }
+    }
+
+    fun getBook(id: UUID): Book? {
+        return books.find { it.id == id }
     }
 
     companion object {
