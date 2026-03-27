@@ -3,16 +3,13 @@ package ru.rsue.bookdepository
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import java.util.*
@@ -26,7 +23,10 @@ class BookPagerActivity : ComponentActivity() {
 
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
                     if (book != null) {
                         BookDetailScreen(book = book)
                     } else {
@@ -42,7 +42,6 @@ class BookPagerActivity : ComponentActivity() {
 fun BookDetailScreen(book: Book) {
     var showDatePicker by remember { mutableStateOf(false) }
     var selectedDate by remember { mutableStateOf("Дата не выбрана") }
-    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -107,7 +106,6 @@ fun DatePickerDialog(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
 
-                // Простой выбор даты (для демонстрации)
                 var year by remember { mutableStateOf(2024) }
                 var month by remember { mutableStateOf(1) }
                 var day by remember { mutableStateOf(1) }
