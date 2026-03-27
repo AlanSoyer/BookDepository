@@ -8,18 +8,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import java.util.*
 
 class BookPagerActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val bookId = intent.getSerializableExtra("book_id") as UUID?
-        val book = bookId?.let { BookLab.get().getBook(it) }
+        val bookTitle = intent.getStringExtra("book_title") ?: "Нет названия"
 
         setContent {
             MaterialTheme {
@@ -27,8 +24,8 @@ class BookPagerActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    if (book != null) {
-                        BookDetailScreen(book = book)
+                    if (bookTitle != "Нет названия") {
+                        BookDetailScreen(bookTitle = bookTitle)
                     } else {
                         Text("Книга не найдена")
                     }
@@ -39,7 +36,7 @@ class BookPagerActivity : ComponentActivity() {
 }
 
 @Composable
-fun BookDetailScreen(book: Book) {
+fun BookDetailScreen(bookTitle: String) {
     var showDatePicker by remember { mutableStateOf(false) }
     var selectedDate by remember { mutableStateOf("Дата не выбрана") }
 
@@ -51,7 +48,7 @@ fun BookDetailScreen(book: Book) {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = book.title,
+            text = bookTitle,
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(16.dp)
         )
